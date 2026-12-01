@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.5] - Unreleased
+
+### Fixed
+- Controls trunk caption reads cover state as well as the legacy binary sensor, matching the cover-aware action.
+
 ## [1.0.3] - 2026-03-20
 
 ### Added

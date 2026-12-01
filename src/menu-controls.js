@@ -38,7 +38,8 @@ class TeslaMenuControls extends TeslaBase {
 
     const frunkOpen     = this._val(this.E.FRUNK_COVER) === 'open'
                        || this._val(this.E.FRUNK)        === 'on';
-    const trunkOpen     = this._val(this.E.TRUNK) === 'on';
+    const trunkOpen     = this._val(this.E.OPEN_TRUNK) === 'open'
+                       || this._val(this.E.TRUNK)      === 'on';
 
     const pluggedIn     = this._val(this.E.PLUGGED_IN) === 'on';
     const chargerDoorOpen = this._val(this.E.CHARGER_DOOR) === 'open' || pluggedIn;
