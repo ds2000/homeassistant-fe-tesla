@@ -2,6 +2,7 @@ import { LitElement, html } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { sharedStyles, cardStyles } from './styles.js';
 import { getEntities, resolveEntityId, FLEET_LOCALE_ALTS } from './entity-config.js';
+import { BATTERY_DISPLAY_MODES, formatBatteryDisplay } from './battery-display.js';
 import { ICONS } from './icons.js';
 import { FACTORY_COLOURS } from './recolour.js';
 import { TESLA_MODELS, getVariantColours } from './models.js';
@@ -120,12 +121,16 @@ class TeslaCard extends LitElement {
     if (config.car_model   && !safeIdRe.test(config.car_model))     throw new Error('car_model contains invalid characters');
     if (config.car_variant && !safeIdRe.test(config.car_variant))   throw new Error('car_variant contains invalid characters');
     if (config.car_color   && !safeIdRe.test(config.car_color))     throw new Error('car_color contains invalid characters');
+    if (config.battery_display != null && !BATTERY_DISPLAY_MODES.includes(config.battery_display)) {
+      throw new Error('battery_display must be range or percentage');
+    }
     this._baseConfig = {
       car_model:   '3',
       car_variant: '3.1',
       car_color:   'red_multi_coat',
       image_path:  '/hacsfiles/homeassistant-fe-tesla',
       show_speed:  true,
+      battery_display: 'range',
       ...config,
     };
     this._applyConfig();
@@ -531,7 +536,7 @@ class TeslaCard extends LitElement {
     const batClsBase = batPct >= 50 ? 'high' : batPct >= 20 ? 'medium' : 'low';
     const rangeRaw  = this._val(this.E.BATTERY_RANGE);
     const rangeUnit = this._attr(this.E.BATTERY_RANGE, 'unit_of_measurement') ?? 'km';
-    const range     = rangeRaw != null ? `${Math.round(Number(rangeRaw))} ${rangeUnit}` : null;
+    const batteryText = formatBatteryDisplay(this.config.battery_display, batRaw, rangeRaw, rangeUnit);
     const charging  = this._val(this.E.CHARGING) === 'on';
     const batCls    = charging ? 'charging' : batClsBase;
     const online    = this._val(this.E.ONLINE) === 'on';
@@ -748,7 +753,7 @@ class TeslaCard extends LitElement {
                   <div class="battery-bar-small">
                     <div class="battery-fill-small ${batCls}" style="width:${batPct}%"></div>
                   </div>
-                  <span class="range-text">${range ?? '—'}</span>
+                  <span class="range-text">${batteryText}</span>
                   ${charging ? html`<span class="icon charging-bolt">${unsafeHTML(ICONS['charge-bolt'])}</span>` : ''}` : ''}
               </div>
               ${chgTimeRemaining ? html`<span class="status-text charging-status">${chgTimeRemaining}</span>`

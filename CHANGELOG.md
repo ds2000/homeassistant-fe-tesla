@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.0] - Unreleased
+
+### Added
+- Configurable header battery text: `battery_display: range` (default) or `percentage`, with a visual editor selector.
+
 ## [1.0.3] - 2026-03-20
 
 ### Added
