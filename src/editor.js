@@ -128,6 +128,14 @@ export class TeslaCardEditor extends LitElement {
           />
         </label>
 
+        <label>
+          Battery Display
+          <select name="battery_display" .value=${this.config.battery_display ?? 'range'} @change=${this._valueChanged}>
+            <option value="range" ?selected=${(this.config.battery_display ?? 'range') === 'range'}>Range</option>
+            <option value="percentage" ?selected=${this.config.battery_display === 'percentage'}>Percentage</option>
+          </select>
+        </label>
+
         ${isCustomEntities ? html`
           <div class="entity-section-header">Entity Configuration</div>
           <div class="entity-hint">Map each function to an entity in your Home Assistant. Leave blank to skip.</div>

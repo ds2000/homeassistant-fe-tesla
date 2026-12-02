@@ -95,6 +95,7 @@ car_name: my_tesla
 | `entity_overrides` | No | -- | Map of entity keys to custom entity IDs (used with `integration: entities`) |
 | `car_model` | No | `3` | Model number: `3`, `Y`, `S`, or `X` |
 | `car_color` | No | `red_multi_coat` | Colour ID matching the image folder name |
+| `battery_display` | No | `range` | Header battery text: `range` (distance with the sensor's unit) or `percentage` (state of charge) |
 | `image_path` | No | `/hacsfiles/homeassistant-fe-tesla` | Base path where car images are stored |
 | `name` | No | _(car_name)_ | Display name shown at the top of the card |
 | `show_speed` | No | `true` | Show the Parked / speed status column |
